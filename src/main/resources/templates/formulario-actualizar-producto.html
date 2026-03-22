@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Actualizar producto</title>
+</head>
+<body>
+<h1>Productos - Actualizar</h1>
+
+<div class="nav-links">
+    <a th:href="@{/productos}">Regresar</a>
+</div>
+
+<form th:action="@{/productos/actualizar/{id}(id=${producto.id})}" th:object="${productoDto}" method="post">
+    <div>
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" th:field="*{nombre}" required />
+    </div>
+
+    <div>
+        <label for="precio">Precio:</label>
+        <input type="number" id="precio" th:field="*{precio}" step="0.01" required />
+    </div>
+
+    <div>
+        <label for="categoria">Categoria</label>
+        <select id="categoria" th:field="*{categoriaId}" required>
+            <option th:each="cat : ${categorias}"
+                    th:value="${cat.id}"
+                    th:text="${cat.nombre}"
+                    th:selected="${cat.id == productoDto.categoriaId}"></option>
+        </select>
+    </div>
+    <br>
+    <br>
+    <button type="submit">Actualizar</button>
+</form>
+</body>
+</html>

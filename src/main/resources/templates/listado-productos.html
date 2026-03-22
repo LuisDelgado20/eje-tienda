@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+</head>
+<body>
+<h1>Productos</h1>
+
+<div class="nav-links">
+    <a th:href="@{/}">Regresar</a>
+    <a th:href="@{/productos/agregar}">Agregar Producto</a>
+</div>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>id</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Categoria</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="producto : ${productos}">
+        <td th:text="${producto.id}">1</td>
+        <td th:text="${producto.nombre}">Raqueta</td>
+        <td th:text="${'# ' + #numbers.formatDecimal(producto.precio, 1, 'DEFAULT', 2, 'DEFAULT')}">$ 450.00</td>
+        <td th:text="${producto.categoria.nombre}">Deportes</td>
+        <td class="acciones">
+            <a th:href="@{/productos/actualizar/{id}(id=${producto.id})}">Actualizar</a>
+            <a th:href="@{/productos/eliminar/{id}(id=${producto.id})}">Eliminar</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

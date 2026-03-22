@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>agregar categoria</title>
+</head>
+<body>
+<h1>Categorias - Agregar</h1>
+
+<div class="nav-links">
+    <a th:href="@{/categorias}">Regresar</a>
+</div>
+
+<form th:action="@{/categorias/guardar}" th:object="${categoriaDto}" method="post">
+    <div>
+        <label for="nombre">Nombre:</label>
+        <br>
+        <input type="text" id="nombre" th:field="*{nombre}" required />
+    </div>
+    <br>
+    <br>
+    <button type="submit">Guardar</button>
+</form>
+</body>
+</html>

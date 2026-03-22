@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>agregar producto</title>
+</head>
+<body>
+<h1>Productos - Agregar</h1>
+
+<div class="nav-links">
+    <a th:href="@{/productos}">Regresar</a>
+</div>
+
+<form th:action="@{/productos/guardar}" th:object="${productoDto}" method="post">
+    <div>
+        <label for="nombre">Nombre:</label>
+        <br>
+        <input type="text" id="nombre" th:field="*{nombre}" required />
+    </div>
+
+    <div>
+        <label for="precio">Precio:</label>
+        <br>
+        <input type="number" id="precio" th:field="*{precio}" step="0.01" value="0" required />
+    </div>
+
+    <div>
+        <label for="categoria">Categoria</label>
+        <br>
+        <select id="categoria" th:field="*{categoriaId}" required>
+            <option value="" disabled selected>Selecciona una categoría</option>
+            <option th:each="cat : ${categorias}"
+                    th:value="${cat.id}"
+                    th:text="${cat.nombre}"></option>
+        </select>
+    </div>
+    <br>
+    <br>
+    <button type="submit">Guardar</button>
+</form>
+</body>
+</html>
